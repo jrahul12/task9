@@ -1,0 +1,35 @@
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+
+    <thead>
+        <tr>
+            <th>Sr No</th>
+            <th>Name</th>
+            <th>Designation</th>
+            <th>Salary</th>
+            <th>Phone</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let emp of employee;let i=index">
+            <td>{{ i+1 }}</td>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.designation }}</td>
+            <td>{{ emp.salary }}</td>
+            <td>{{ emp.phone }}</td>
+            <td>
+                <button mat-mini-fab color="primary" (click)="onEdit(emp)">
+                    <mat-icon>edit</mat-icon>
+                </button>
+            </td>
+            <td>
+                <button mat-mini-fab color="warn" (click)="onRemove(emp.id)">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </td>
+        </tr>
+    </tbody>
+
+</table>

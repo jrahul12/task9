@@ -1,0 +1,27 @@
+<div class="card">
+    <div class="card-body">
+        <form [formGroup]="empForm" (ngSubmit)="onAdd()">
+            <div class="form-group">
+                <label for="name">name</label>
+                <input type="text" formControlName="name" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="designation">designation</label>
+                <input type="text" formControlName="designation" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="salary">salary</label>
+                <input type="text" formControlName="salary" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="phone">phone</label>
+                <input type="text" formControlName="phone" class="form-control">
+            </div>
+            <div class="form-group">
+                <button *ngIf="!isInEdit" class="btn btn-sm btn-block btn-primary">Add Blog</button>
+                <button *ngIf="isInEdit" type="button" (click)="onUpdate()"
+                    class="btn btn-sm btn-block btn-warning">Update Blog</button>
+            </div>
+        </form>
+    </div>
+</div>
